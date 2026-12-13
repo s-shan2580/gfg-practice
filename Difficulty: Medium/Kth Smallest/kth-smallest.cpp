@@ -2,7 +2,14 @@ class Solution {
   public:
     int kthSmallest(vector<int> &arr, int k) {
         // code here
-         sort(arr.begin(),arr.end());
-        return *(arr.begin()+k-1);
+        priority_queue<int>pq;
+        for(int x : arr){
+            pq.push(x);
+            if(pq.size()>k){
+                pq.pop();
+            }
+        }
+        
+        return pq.top();
     }
 };
